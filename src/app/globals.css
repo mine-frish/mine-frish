@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #080e1a;
+  --bg-surface: #0e1729;
+  --bg-elevated: #14223b;
+  --frost-cyan: #38bdf8;
+  --frost-ice: #7dd3fc;
+  --frost-violet: #a78bfa;
+  --frost-gold: #fbbf24;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 12%, rgba(167, 139, 250, 0.1), transparent 60%),
+    radial-gradient(ellipse 45% 35% at 10% 35%, rgba(14, 165, 233, 0.08), transparent 60%);
+  background-attachment: fixed;
+  color: #f0f6ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-sans-ui {
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Soft radial fade so generated chest artwork blends seamlessly into frosted cards */
+.chest-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.85) 70%, transparent 94%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.85) 70%, transparent 94%);
+}
+
+/* Frost Glass Surfaces */
+.frost-panel {
+  background: linear-gradient(180deg, rgba(16, 27, 48, 0.88) 0%, rgba(11, 19, 34, 0.92) 100%);
+  border: 1px solid rgba(148, 210, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 34px rgba(2, 6, 18, 0.45);
+  backdrop-filter: blur(14px);
+}
+
+.frost-card {
+  background: linear-gradient(165deg, rgba(20, 34, 59, 0.85) 0%, rgba(11, 19, 34, 0.95) 100%);
+  border: 1px solid rgba(148, 210, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.frost-card:hover {
+  border-color: rgba(125, 211, 252, 0.34);
+}
+
+/* Custom subtle ice scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(8, 14, 26, 0.7);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.48);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatMed {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes dropSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes popReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.62) translateY(24px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes shakeLose {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-1deg); }
+  40% { transform: translateX(8px) rotate(1deg); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+@keyframes mcSpin {
+  0% {
+    transform: rotateX(-11deg) rotateY(0deg);
+  }
+  100% {
+    transform: rotateX(-11deg) rotateY(360deg);
+  }
+}
+
+@keyframes mcSway {
+  0%, 100% {
+    transform: rotateX(-10deg) rotateY(-24deg);
+  }
+  50% {
+    transform: rotateX(-10deg) rotateY(22deg);
+  }
+}
+
+@keyframes mcArmLeft {
+  0%, 100% { transform: rotateX(-10deg) rotateZ(4deg); }
+  50% { transform: rotateX(14deg) rotateZ(6deg); }
+}
+
+@keyframes mcArmRight {
+  0%, 100% { transform: rotateX(14deg) rotateZ(-4deg); }
+  50% { transform: rotateX(-10deg) rotateZ(-6deg); }
+}
+
+@keyframes mcLegLeft {
+  0%, 100% { transform: rotateX(8deg); }
+  50% { transform: rotateX(-8deg); }
+}
+
+@keyframes mcLegRight {
+  0%, 100% { transform: rotateX(-8deg); }
+  50% { transform: rotateX(8deg); }
+}
+
+@keyframes mcCape {
+  0%, 100% { transform: rotateX(10deg); }
+  50% { transform: rotateX(20deg); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+.animate-float-med {
+  animation: floatMed 3.6s ease-in-out infinite;
+}
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+.animate-drop-in {
+  animation: dropSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-pop-reveal {
+  animation: popReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-shake-lose {
+  animation: shakeLose 0.45s ease-in-out;
+}
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+.shimmer-overlay {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(224, 242, 254, 0.16),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  pointer-events: none;
+}
+.shimmer-overlay:hover::after {
+  animation: shimmerSweep 0.9s ease-out;
+}
+
+.mc-spin {
+  animation: mcSpin 9s linear infinite;
+}
+.mc-sway {
+  animation: mcSway 4.8s ease-in-out infinite;
+}
+.mc-arm-l {
+  animation: mcArmLeft 2.4s ease-in-out infinite;
+}
+.mc-arm-r {
+  animation: mcArmRight 2.4s ease-in-out infinite;
+}
+.mc-leg-l {
+  animation: mcLegLeft 2.4s ease-in-out infinite;
+}
+.mc-leg-r {
+  animation: mcLegRight 2.4s ease-in-out infinite;
+}
+.mc-cape {
+  animation: mcCape 2.8s ease-in-out infinite;
+}
+
+/* Button primary arctic gradient */
+.btn-arctic {
+  background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 50%, #6366f1 100%);
+  box-shadow:
+    0 6px 22px rgba(56, 189, 248, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-arctic:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    0 10px 30px rgba(56, 189, 248, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-1px);
+}
+.btn-arctic:active:not(:disabled) {
+  transform: translateY(0px) scale(0.985);
+}
+.btn-arctic:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.4);
+}
